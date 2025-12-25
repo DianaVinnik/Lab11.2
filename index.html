@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио лабораторных работ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #3a506b;
+            --secondary-color: #5bc0be;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #1c2541;
+            --card-bg: #ffffff;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f5f7ff;
+            color: #333;
+            padding-top: 76px;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.4rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--accent-color);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-color) !important;
+            margin: 0 5px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(91, 192, 190, 0.1);
+            color: var(--secondary-color) !important;
+        }
+        
+        .hero-section {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .hero-title {
+            font-weight: 800;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .carousel-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .carousel-item {
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-item-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .carousel-item-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .carousel-item-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .carousel-item-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .carousel-item-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .carousel-caption-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+        }
+        
+        .carousel-caption-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .carousel-caption-text {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            margin: 0 5px;
+        }
+        
+        .carousel-indicators .active {
+            background-color: var(--secondary-color);
+            border-color: white;
+            transform: scale(1.2);
+        }
+        
+        .lab-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            background-color: var(--card-bg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        
+        .lab-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background: var(--gradient-bg);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-subtitle {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-badge {
+            background-color: rgba(91, 192, 190, 0.15);
+            color: var(--secondary-color);
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        
+        .card-footer {
+            background-color: rgba(248, 249, 250, 0.8);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+        
+        .controls-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-modern {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary-modern {
+            background: var(--gradient-bg);
+            color: white;
+        }
+        
+        .btn-primary-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary-modern {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        .btn-outline-modern {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            background: transparent;
+        }
+        
+        .btn-outline-modern:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .dropdown-modern .dropdown-menu {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+        
+        .dropdown-modern .dropdown-item {
+            border-radius: 6px;
+            padding: 10px 15px;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-modern .dropdown-item:hover {
+            background-color: rgba(91, 192, 190, 0.1);
+        }
+        
+        .progress-modern {
+            height: 12px;
+            border-radius: 6px;
+            background-color: rgba(91, 192, 190, 0.2);
+        }
+        
+        .progress-modern .progress-bar {
+            border-radius: 6px;
+            background: var(--gradient-bg);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .carousel-item {
+                height: 400px;
+            }
+            
+            .carousel-caption-wrapper {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+                bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .controls-section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .carousel-item {
+                height: 300px;
+            }
+            
+            .carousel-caption-wrapper {
+                padding: 20px;
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+            }
+            
+            .carousel-caption-title {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .btn-scroll-group {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-laptop me-2"></i>Портфолио<span>Лаб</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="bi bi-house me-1"></i>Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#carousel">
+                            <i class="bi bi-images me-1"></i>Карусель
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#controls">
+                            <i class="bi bi-sliders me-1"></i>Элементы
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#labs">
+                            <i class="bi bi-folder-check me-1"></i>Все работы
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://github.com/dianavinnik" target="_blank">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title fade-in-up">Лабораторные работы по веб-разработке</h1>
+                    <p class="hero-subtitle fade-in-up">Портфолио выполненных работ, демонстрирующих навыки работы с HTML, CSS, JavaScript и современными фреймворками</p>
+                    <div class="mt-4 fade-in-up">
+                        <a href="#labs" class="btn btn-modern btn-primary-modern me-3">Смотреть работы</a>
+                        <a href="#carousel" class="btn btn-modern btn-outline-modern">Карусель проектов</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="carousel" class="carousel-section">
+            <h2 class="section-title">Избранные работы</h2>
+            <p class="text-muted mb-4">Лучшие лабораторные работы, демонстрирующие ключевые навыки веб-разработки</p>
+            
+            <div id="labCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="4"></button>
+                </div>
+                
+                <div class="carousel-inner">
+                    <div class="carousel-item active carousel-item-1">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная работа 6</h3>
+                            <p class="carousel-caption-text">Верстка с использованием CSS Grid - современной технологии для создания сложных двумерных макетов. Изучение возможностей сеток, работы с областями и адаптивности.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS Grid</span>
+                                <span class="tech-badge">Адаптивный дизайн</span>
+                                <span class="tech-badge">Макеты</span>
+                            </div>
+                            <a href="https://dianavinnik.github.io/Lab6/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть работу
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-2">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная работа 5</h3>
+                            <p class="carousel-caption-text">Освоение Flexbox - мощной технологии для создания гибких и адаптивных макетов. Практика работы с контейнерами, элементами, выравниванием и распределением пространства.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Flexbox</span>
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Адаптивность</span>
+                            </div>
+                            <a href="https://dianavinnik.github.io/Lab5.1/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть работу
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-3">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная работа 7</h3>
+                            <p class="carousel-caption-text">Создание 7 различных скриптов на JavaScript для решения практических задач. Включает работу с DOM, событиями, формами, анимациями и обработкой данных.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">7 заданий</span>
+                                <span class="tech-badge">Интерактивность</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://dianavinnik.github.io/Lab7.1/" target="_blank" class="btn btn-modern btn-outline-modern btn-sm">Задание 1</a>
+                                <a href="https://dianavinnik.github.io/Lab7.4/" target="_blank" class="btn btn-modern btn-outline-modern btn-sm">Задание 4</a>
+                                <a href="https://dianavinnik.github.io/Lab7.7/" target="_blank" class="btn btn-modern btn-outline-modern btn-sm">Задание 7</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-4">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная работа 11</h3>
+                            <p class="carousel-caption-text">Адаптивная верстка с использованием Bootstrap 5. Работа с сеткой, компонентами, утилитами и создание полностью отзывчивых интерфейсов.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Bootstrap 5</span>
+                                <span class="tech-badge">Адаптивный дизайн</span>
+                                <span class="tech-badge">Компоненты</span>
+                            </div>
+                            <a href="https://dianavinnik.github.io/Lab11.1/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть работу
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-5">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная работа 9</h3>
+                            <p class="carousel-caption-text">Изучение асинхронного программирования в JavaScript. Работа с промисами, async/await, обработкой ошибок и выполнением HTTP-запросов.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Async/Await</span>
+                                <span class="tech-badge">Промисы</span>
+                            </div>
+                            <a href="https://dianavinnik.github.io/Lab9/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-control-prev" type="button" data-bs-target="#labCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#labCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="controls" class="controls-section">
+            <h2 class="section-title">Элементы управления</h2>
+            <p class="text-muted mb-4">Интерактивные компоненты Bootstrap, использованные на этой странице</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Кнопки и группы</h5>
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Стилизованные кнопки:</p>
+                        <button class="btn btn-modern btn-primary-modern me-2 mb-2">Основная</button>
+                        <button class="btn btn-modern btn-secondary-modern me-2 mb-2">Вторичная</button>
+                        <button class="btn btn-modern btn-outline-modern mb-2">Контурная</button>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Группа кнопок с прокруткой:</p>
+                        <div class="btn-scroll-group">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-modern">HTML/CSS</button>
+                                <button type="button" class="btn btn-outline-modern">JavaScript</button>
+                                <button type="button" class="btn btn-outline-modern">Flexbox</button>
+                                <button type="button" class="btn btn-outline-modern">Grid</button>
+                                <button type="button" class="btn btn-outline-modern">Bootstrap</button>
+                                <button type="button" class="btn btn-outline-modern">jQuery</button>
+                                <button type="button" class="btn btn-outline-modern">DOM</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3">Выпадающие меню и индикаторы</h5>
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Выпадающее меню:</p>
+                        <div class="dropdown dropdown-modern">
+                            <button class="btn btn-modern btn-outline-modern dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-folder me-1"></i>Выберите категорию
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Основы HTML/CSS</a></li>
+                                <li><a class="dropdown-item" href="#">JavaScript</a></li>
+                                <li><a class="dropdown-item" href="#">Фреймворки</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">Все работы</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Индикаторы прогресса:</p>
+                        <div class="mb-3">
+                            <label class="form-label">Выполнение лабораторных: 11 из 11</label>
+                            <div class="progress progress-modern">
+                                <div class="progress-bar" role="progressbar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label">Качество выполнения: 95%</label>
+                            <div class="progress progress-modern">
+                                <div class="progress-bar" role="progressbar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <h5 class="fw-bold mb-3">Формы и переключатели</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="labSelect" class="form-label">Выберите лабораторную работу:</label>
+                                <select class="form-select" id="labSelect">
+                                    <option selected>Откройте меню выбора</option>
+                                    <option value="1">Лабораторная 1. Основы HTML</option>
+                                    <option value="2">Лабораторная 2-3. Верстка таблицами и DIV</option>
+                                    <option value="4">Лабораторная 4. Селекторы CSS</option>
+                                    <option value="5">Лабораторная 5. Верстка Flexbox</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Статус работ:</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="completedCheck" checked>
+                                    <label class="form-check-label" for="completedCheck">
+                                        Все работы выполнены
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkedCheck" checked>
+                                    <label class="form-check-label" for="checkedCheck">
+                                        Проверено преподавателем
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs" class="mb-5">
+            <h2 class="section-title">Все лабораторные работы</h2>
+            <p class="text-muted mb-4">Полный список выполненных лабораторных работ по веб-разработке</p>
+            
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 1</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Основы HTML</h6>
+                            <p class="card-text">Изучение основ языка разметки HTML: создание структуры документа, работа с текстом, ссылками, изображениями и списками.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">Основы</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab1/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 2-3</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Верстка таблицами и DIV</h6>
+                            <p class="card-text">Освоение методов верстки с использованием HTML-таблиц и блочных элементов DIV с применением CSS.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Верстка</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab2-3/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 4</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Селекторы CSS</h6>
+                            <p class="card-text">Изучение различных типов CSS-селекторов для точного стилизирования элементов веб-страницы.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Селекторы</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab4/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 5</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Верстка Flexbox</h6>
+                            <p class="card-text">Освоение современной технологии Flexbox для создания гибких и адаптивных макетов веб-страниц.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Flexbox</span>
+                                <span class="tech-badge">Адаптивность</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab5.1/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 6</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Верстка Grid</h6>
+                            <p class="card-text">Изучение системы CSS Grid Layout для создания сложных двумерных макетов веб-страниц.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Grid</span>
+                                <span class="tech-badge">Макеты</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab6/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 7</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Простые скрипты</h6>
+                            <p class="card-text">Работа с JavaScript: 7 различных скриптов для выполнения различных задач на веб-странице.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">7 заданий</span>
+                                <span class="tech-badge">Интерактивность</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="dropdown">
+                                <button class="btn btn-modern btn-outline-modern btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-list-ul me-1"></i>Выбрать задание
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.1/" target="_blank">Задание 1</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.2/" target="_blank">Задание 2</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.3/" target="_blank">Задание 3</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.4/" target="_blank">Задание 4</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.5/" target="_blank">Задание 5</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.6/" target="_blank">Задание 6</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab7.7/" target="_blank">Задание 7</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 8</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">DOM</h6>
+                            <p class="card-text">Работа с Document Object Model (DOM) в JavaScript: манипуляция элементами страницы, обработка событий.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">DOM</span>
+                                <span class="tech-badge">События</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab8/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 9</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Асинхронность в JS</h6>
+                            <p class="card-text">Изучение асинхронного программирования в JavaScript: работа с промисами, async/await, AJAX-запросами.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Async/Await</span>
+                                <span class="tech-badge">Промисы</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab9/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 10</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Работа с jQuery</h6>
+                            <p class="card-text">Освоение библиотеки jQuery: упрощение работы с DOM, обработка событий, создание анимаций.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">jQuery</span>
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Библиотеки</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="dropdown">
+                                <button class="btn btn-modern btn-outline-modern btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-list-ul me-1"></i>Выбрать задание
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab10.1/" target="_blank">Задание 1</a></li>
+                                    <li><a class="dropdown-item" href="https://dianavinnik.github.io/Lab10.2/" target="_blank">Задание 2</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 11</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Адаптивная верстка с Bootstrap</h6>
+                            <p class="card-text">Создание адаптивных веб-страниц с использованием фреймворка Bootstrap: сетка, компоненты, утилиты.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Bootstrap</span>
+                                <span class="tech-badge">Адаптивность</span>
+                                <span class="tech-badge">Фреймворк</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://dianavinnik.github.io/Lab11.1/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Портфолио лабораторных</h5>
+                    <p>Страница создана для демонстрации выполненных лабораторных работ по веб-разработке с использованием современных технологий.</p>
+                    <div class="mt-3">
+                        <a href="https://github.com/dianavinnik" target="_blank" class="footer-link me-3">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                        <a href="#home" class="footer-link">
+                            <i class="bi bi-arrow-up-circle me-1"></i>Наверх
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Технологии</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">HTML5</a></li>
+                        <li><a href="#" class="footer-link">CSS3</a></li>
+                        <li><a href="#" class="footer-link">JavaScript</a></li>
+                        <li><a href="#" class="footer-link">Bootstrap 5</a></li>
+                        <li><a href="#" class="footer-link">jQuery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Контакты</h5>
+                    <p>Студент: Диана Винник</p>
+                    <p>Специальность: Веб-разработка</p>
+                    <p>Все работы доступны на GitHub</p>
+                </div>
+            </div>
+            
+            <div class="copyright text-center">
+                <p>&copy; 2025 Портфолио лабораторных работ. Все права защищены.</p>
+                <p class="small">Создано с использованием Bootstrap 5 и современных веб-технологий</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>     
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            const myCarousel = document.getElementById('labCarousel');
+            const carousel = new bootstrap.Carousel(myCarousel, {
+                interval: 6000,
+                wrap: true
+            });
+
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                }
+            });
+
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.lab-card, .section-title');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if(elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            document.querySelectorAll('.lab-card, .section-title').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+
+            animateOnScroll();
+    </script>
+</body>
+</html>
